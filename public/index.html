@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#5b8c3a">
+  <title>תפוס את החפרפרת</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐹</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- מסך פתיחה -->
+    <section id="screen-start" class="screen active">
+      <h1>🐹 תפוס את החפרפרת</h1>
+      <div class="card">
+        <h2>איך משחקים?</h2>
+        <ul class="rules">
+          <li>יש לך <b>30 שניות</b>.</li>
+          <li>חפרפרות קופצות מהחורים. לחצו או הקישו עליהן מהר!</li>
+          <li>🐹 חפרפרת רגילה = <b>1 נקודה</b></li>
+          <li>⭐ חפרפרת זהב = <b>3 נקודות</b></li>
+          <li>ככל שהזמן עובר הן נעלמות מהר יותר.</li>
+        </ul>
+      </div>
+      <form id="start-form" class="card" autocomplete="off">
+        <label for="nickname">הכינוי שלך (יופיע בלוח המובילים)</label>
+        <input id="nickname" maxlength="20" placeholder="למשל: מלך החפרפרות" required>
+        <small class="muted">לא נאסף שום מידע אישי מלבד הכינוי.</small>
+        <button type="submit" id="start-btn" class="btn">התחל לשחק ▶</button>
+        <p id="start-error" class="error" hidden></p>
+      </form>
+      <div class="card">
+        <h2>🏆 לוח המובילים</h2>
+        <ol id="board-start" class="board"><li class="muted">טוען…</li></ol>
+      </div>
+    </section>
+
+    <!-- מסך משחק -->
+    <section id="screen-game" class="screen">
+      <div class="hud">
+        <div>⏱️ <span id="time">30.0</span></div>
+        <div>⭐ <span id="score">0</span></div>
+      </div>
+      <div class="timebar"><div id="timebar-fill"></div></div>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <!-- מסך סיום -->
+    <section id="screen-end" class="screen">
+      <h1>⏰ נגמר הזמן!</h1>
+      <div class="card center">
+        <div class="muted">הניקוד שלך</div>
+        <div id="final-score" class="big">0</div>
+        <div id="save-status" class="muted">שומר תוצאה…</div>
+      </div>
+      <div class="card">
+        <h2>🏆 10 המובילים</h2>
+        <ol id="board-end" class="board"></ol>
+      </div>
+      <div class="row">
+        <button id="again-btn" class="btn">שחק שוב 🔁</button>
+        <button id="home-btn" class="btn secondary">למסך הפתיחה</button>
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
